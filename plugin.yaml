@@ -1,0 +1,5 @@
+name: claude-code-rc
+version: "1.0.0"
+description: Remote control for Claude Code sessions via Telegram
+author: Kevin Armstrong
+provides_tools: []

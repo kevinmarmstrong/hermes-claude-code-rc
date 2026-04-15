@@ -1,0 +1,52 @@
+diff --git a/hermes_cli/plugins.py b/hermes_cli/plugins.py
+index 94ec2083..15a63c4d 100644
+--- a/hermes_cli/plugins.py
++++ b/hermes_cli/plugins.py
+@@ -187,6 +187,24 @@ class PluginContext:
+             cli._pending_input.put(msg)
+         return True
+ 
++    # -- Gateway slash command registration -----------------------------------
++
++    def register_command(
++        self,
++        name: str,
++        handler: Callable,
++        description: str = "",
++        args_hint: str = "",
++    ) -> None:
++        """Register a gateway slash command (e.g. ``/cc help``).
++
++        The *handler* receives a single string argument (the text after
++        the command name) and must return a string response."""
++        self._manager._commands[name] = handler
++        logger.debug(
++            "Plugin %s registered command: /%s", self.manifest.name, name
++        )
++
+     # -- CLI command registration --------------------------------------------
+ 
+     def register_cli_command(
+@@ -276,6 +294,7 @@ class PluginManager:
+         self._hooks: Dict[str, List[Callable]] = {}
+         self._plugin_tool_names: Set[str] = set()
+         self._cli_commands: Dict[str, dict] = {}
++        self._commands: Dict[str, Callable] = {}  # gateway slash commands
+         self._context_engine = None  # Set by a plugin via register_context_engine()
+         self._discovered: bool = False
+         self._cli_ref = None  # Set by CLI after plugin discovery
+@@ -598,6 +617,14 @@ def get_plugin_cli_commands() -> Dict[str, dict]:
+     return dict(get_plugin_manager()._cli_commands)
+ 
+ 
++def get_plugin_command_handler(name: str) -> Optional[Callable]:
++    """Return the handler for a plugin-registered gateway slash command."""
++    manager = get_plugin_manager()
++    if not manager._discovered:
++        manager.discover_and_load()
++    return manager._commands.get(name)
++
++
+ def get_plugin_context_engine():
+     """Return the plugin-registered context engine, or None."""
+     return get_plugin_manager()._context_engine
