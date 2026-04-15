@@ -4,11 +4,29 @@ A [Hermes Agent](https://github.com/hermes-agent/hermes-agent) plugin that lets 
 
 Start a Claude Code remote session from your phone, run headless commands, execute shell commands on your machine, and manage everything through simple `/cc` slash commands.
 
-## Why
+## Where This Fits
 
-Claude Code has a built-in [Remote Control](https://docs.anthropic.com/en/docs/claude-code/remote-control) feature that lets you connect to a running session from the Claude iOS/Android app or any browser. But you need terminal access to start the session.
+As of April 2026, Claude Code offers several ways to work remotely:
 
-This plugin bridges that gap: message your Hermes Telegram bot from anywhere, it starts the session on your machine, and sends you the URL to open in the Claude app. Full bidirectional control from your phone.
+| Method | Runs on | Start from phone? | Local file access? |
+|--------|---------|-------------------|-------------------|
+| **Claude iOS/Android app** | Anthropic cloud | Yes | No |
+| **claude.ai/code** | Anthropic cloud | Yes (browser) | No |
+| **Routines** | Anthropic cloud | Monitor only | No |
+| **Remote Control** | **Your machine** | **No** — needs terminal | **Yes** |
+| **CoWork** | Your machine (Desktop) | No — Desktop only | Yes |
+
+Cloud sessions (iOS app, web, Routines) are great for GitHub-connected work, but they can't access your local filesystem, local MCP servers, local databases, or any tools installed on your machine.
+
+**Remote Control** is the only option that runs on your machine with full local access — but it requires a terminal to start the session.
+
+**This plugin bridges that gap.** Message your Hermes Telegram bot from anywhere, it starts the Remote Control session on your machine, and sends you the URL to open in the Claude app. Full bidirectional control over your local environment from your phone.
+
+### Three tiers of remote access
+
+1. **Quick cloud task** — Open the Claude iOS app, describe the task, done. No setup needed. But no local machine access.
+2. **Local session from phone** — `/cc start my-feature` via Telegram, open the URL in Claude app. Full local access. **(This is what this plugin enables.)**
+3. **Automated/scheduled** — Routines (cloud) for recurring tasks, or `/cc run` (local) for one-shot commands on your machine.
 
 ## Commands
 
